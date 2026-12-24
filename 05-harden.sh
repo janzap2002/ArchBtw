@@ -12,7 +12,7 @@ pacman -Syu --needed nftables apparmor arch-audit
 [[ -d /usr/lib/modules/$(uname -r) ]] \
     || die "The kernel was upgraded. Reboot, then run this script again."
 
-### Firewall: drop unsolicited inbound and all forwarding ###
+### Firewall: drop unsolicited inbound and forwarding, except for libvirt VMs ###
 [[ ! -e /etc/nftables.conf || -e /etc/nftables.conf.orig ]] \
     || cp -a /etc/nftables.conf /etc/nftables.conf.orig
 cat > /etc/nftables.conf <<'NFT'
@@ -25,15 +25,23 @@ table inet filter {
         iif lo accept
         meta l4proto { icmp, ipv6-icmp } accept
         ip6 saddr fe80::/10 udp dport 546 accept comment "DHCPv6 replies"
+        # DHCP and DNS for VMs on libvirt's default network
+        iifname "virbr0" udp dport { 53, 67 } accept
+        iifname "virbr0" tcp dport 53 accept
     }
     chain forward {
         type filter hook forward priority filter; policy drop;
+        iifname "virbr0" accept
+        oifname "virbr0" ct state established,related accept
     }
 }
+include "/etc/nftables.d/*.nft"
 NFT
+rm -f /etc/nftables.d/50-libvirt.nft   # these rules are now in the main file
 nft -c -f /etc/nftables.conf
 systemctl enable nftables
-systemctl restart nftables
+# reload, not restart: stopping nftables flushes libvirt's own rules
+systemctl reload-or-restart nftables
 
 ### Kernel and network settings ###
 cat > /etc/sysctl.d/99-hardening.conf <<'SYSCTL'
