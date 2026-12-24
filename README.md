@@ -108,8 +108,17 @@ sudo bash ~/ArchBtw/verify.sh
 
 Things to know:
 
-- The firewall blocks unsolicited incoming connections and all forwarding. To allow SSH, KDE Connect, containers or VMs, edit `/etc/nftables.conf`. Rerunning the script overwrites that file.
+- The firewall blocks unsolicited incoming connections and forwarding, except for VMs on libvirt's default `virbr0` network. To allow SSH, KDE Connect, containers or other VM networks, edit `/etc/nftables.conf`. Rerunning the script overwrites that file.
 - Locking the root account is optional. If you lock it, repairs from the emergency shell need the Arch ISO.
+
+### 6. Security lab (optional)
+
+```bash
+sudo bash ~/ArchBtw/06-cyberlab.sh
+reboot
+```
+
+Installs QEMU/KVM, libvirt and virt-manager, and can add the BlackArch repository. virt-manager needs a desktop (see [KDE Plasma](#optional-kde-plasma)). The firewall rules for the default `virbr0` network are set by `05-harden.sh`. VMs on that network can reach your LAN, so use an isolated network for malware or vulnerable targets.
 
 ## Backups
 
@@ -132,6 +141,7 @@ On later runs, answer `y` to the recovery key prompt only if you want to enroll 
 | `03-secureboot.sh` | Create keys, sign boot files, back up, enroll keys |
 | `04-backup.sh` | Recovery key and encrypted backups |
 | `05-harden.sh` | Optional post-install hardening |
+| `06-cyberlab.sh` | Optional virtualization and BlackArch setup |
 | `verify.sh` | Health check |
 | `lib.sh` | Shared helpers (not run directly) |
 | [`RECOVERY.md`](RECOVERY.md) | Root rollback and LUKS header restore |
