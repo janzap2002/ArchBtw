@@ -22,14 +22,10 @@ No desktop environment or swap is set up.
 
 - x86_64 machine with an Intel or AMD CPU, booted in UEFI mode
 - Firmware that can enter Secure Boot **Setup Mode** (check that it can also restore factory keys)
-- Arch ISO USB stick and an internet connection
+- Arch ISO USB stick (Download from [Arch Linux official site](https://archlinux.org/download/).) and an internet connection
 - A second USB drive or external disk for backups, physically separate from the system disk (another partition on the same disk is rejected)
 
 ## Usage
-
-### Bootable Arch ISO
-
-Download from [Arch Linux official site](https://archlinux.org/download/).
 
 ### 1. Install (from the Arch ISO)
 
