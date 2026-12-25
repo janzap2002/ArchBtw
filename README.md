@@ -27,6 +27,10 @@ No desktop environment or swap is set up.
 
 ## Usage
 
+### 0. Bootable Arch ISO
+
+Download from [Arch Linux official site](https://archlinux.org/download/).
+
 ### 1. Install (from the Arch ISO)
 
 Turn Secure Boot off in firmware and boot the USB stick. On Wi-Fi, connect first (skip this on Ethernet):
