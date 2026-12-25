@@ -27,7 +27,7 @@ No desktop environment or swap is set up.
 
 ## Usage
 
-### 0. Bootable Arch ISO
+### Bootable Arch ISO
 
 Download from [Arch Linux official site](https://archlinux.org/download/).
 
