@@ -44,7 +44,8 @@ ping -c 3 archlinux.org              # check the connection
 Then get the scripts and run the installer:
 
 ```bash
-pacman -Syu --needed git
+pacman -Syy
+pacman-key --init
 git clone https://github.com/janzap2002/ArchBtw.git
 bash ArchBtw/01-install.sh
 ```
