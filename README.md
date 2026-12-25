@@ -46,6 +46,7 @@ Then get the scripts and run the installer:
 ```bash
 pacman -Syy
 pacman-key --init
+pacman -S git
 git clone https://github.com/janzap2002/ArchBtw.git
 bash ArchBtw/01-install.sh
 ```
