@@ -2,7 +2,7 @@
 
 Interactive Bash scripts that install Arch Linux with LUKS2 encryption, Btrfs snapshots, unified kernel images and Secure Boot.
 
-> [!WARNING]
+> [!CAUTION]
 > The installer **erases the entire disk you select**.
 
 > [!CAUTION]
