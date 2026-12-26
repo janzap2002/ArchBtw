@@ -5,6 +5,9 @@ Interactive Bash scripts that install Arch Linux with LUKS2 encryption, Btrfs sn
 > [!WARNING]
 > The installer **erases the entire disk you select**.
 
+> [!CAUTION]
+> The script will ask for you root password several times!
+
 ## What you get
 
 - GPT disk with an EFI partition (2 GiB by default) and a LUKS2 (argon2id) partition
@@ -58,9 +61,9 @@ All choices are asked at the start. After that a boot service runs each stage on
 | `secureboot` | Health check with Secure Boot on |
 | `harden` | Firewall, AppArmor, kernel settings |
 | `desktop` | KDE Plasma, GNOME, Xfce, Hyprland or Sway |
-| `lab` | KVM/libvirt and security tools |
 | `tpm` | TPM2 + PIN unlock |
 | `check` | Final health check |
+| `lab` | KVM/libvirt and security tools |
 
 ### What you still do by hand
 
