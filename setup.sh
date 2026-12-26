@@ -9,7 +9,7 @@
 #   sudo bash setup.sh tpm           enroll TPM2 again
 #   sudo bash setup.sh resume STEP   run again from STEP
 #   sudo bash setup.sh disable       stop continuing at boot
-# Steps: snapper keys secureboot harden desktop lab tpm check done
+# Steps: snapper keys secureboot harden desktop tpm check lab done
 source "$(dirname "$(readlink -f "$0")")/lib.sh"
 need_root
 SRC=$(dirname "$(readlink -f "$0")")
@@ -20,7 +20,7 @@ STATE=/var/lib/archbtw/step
 UNIT=/etc/systemd/system/archbtw-setup.service
 KEY=/var/lib/sbctl/keys/db/db.pem
 DBVAR=/sys/firmware/efi/efivars/db-d719b2cb-3d3a-4596-a3bc-dad00e67656f
-STEPS=(snapper keys secureboot harden desktop lab tpm check done)
+STEPS=(snapper keys secureboot harden desktop tpm check lab done)
 export ARCHBTW_AUTO=1
 
 save() { mkdir -p "${STATE%/*}"; echo "$1" > "$STATE"; STEP=$1; }
@@ -160,18 +160,18 @@ while true; do
         desktop)
             if [[ $DESKTOP != 0 ]]; then net; run desktop.sh; fi
             next ;;
-        lab)
-            if [[ $LAB == yes ]]; then net; run cyberlab.sh; next; reboot_now; fi
-            next ;;
         tpm)
             if [[ $TPM == yes ]]; then net; run tpm.sh; next; reboot_now; fi
             next ;;
         check)
-            run verify.sh; next
+            run verify.sh; next ;;
+        lab)
+            if [[ $LAB == yes ]]; then net; run cyberlab.sh; fi
+            next ;;
+        done)
             systemctl disable archbtw-setup.service
             info "Setup complete."
             reboot_now ;;
-        done) exit 0 ;;
         *) die "Unknown step: $STEP (use: setup.sh resume STEP)" ;;
     esac
 done
