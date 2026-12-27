@@ -63,7 +63,8 @@ All choices are asked at the start. After that a boot service runs each stage on
 | `desktop` | KDE Plasma, GNOME, Xfce, Hyprland or Sway |
 | `tpm` | TPM2 + PIN unlock |
 | `check` | Final health check |
-| `lab` | KVM/libvirt and security tools |
+
+The security lab (KVM/libvirt and tools) does not run at boot. Once you are in your desktop, run `sudo bash ~/ArchBtw/setup.sh lab`.
 
 ### What you still do by hand
 
