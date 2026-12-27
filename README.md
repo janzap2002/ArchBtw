@@ -46,6 +46,7 @@ exit
 Then run the one script:
 
 ```bash
+pacman-key --init
 pacman -Sy git
 git clone https://github.com/janzap2002/ArchBtw.git
 bash ArchBtw/setup.sh
