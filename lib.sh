@@ -85,3 +85,4 @@ load_conf() {
     PART_LUKS=$(readlink -f "/dev/disk/by-uuid/$LUKS_UUID")
     [[ -b $PART_LUKS ]] || die "LUKS partition $LUKS_UUID not found"
 }
+export PAGER=cat SYSTEMD_PAGER=cat
