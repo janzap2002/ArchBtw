@@ -29,6 +29,11 @@ sbctl verify
 bootctl status
 btrfs subvolume list /
 FAILED=$(systemctl --failed --no-legend --plain)
+# TPM measurement units fail on some hardware; warn instead of stopping setup
+TPM_RE='^systemd-(tpm2-setup|pcrproduct|pcrlogin@)'
+TPM_FAILED=$(grep -E "$TPM_RE" <<<"$FAILED" || true)
+FAILED=$(grep -vE "$TPM_RE" <<<"$FAILED" || true)
+[[ -z $TPM_FAILED ]] || warn "TPM units failed: $TPM_FAILED"
 [[ -z $FAILED ]] || die "Failed units: $FAILED"
 swapon --show
 if [[ -e /etc/systemd/zram-generator.conf ]]; then
