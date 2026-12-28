@@ -65,15 +65,12 @@ All choices are asked at the start. After that a boot service runs each stage on
 | `tpm` | TPM2 + PIN unlock |
 | `check` | Final health check |
 
-The security lab (KVM/libvirt and tools) does not run at boot. Once you are in your desktop, run `sudo bash ~/ArchBtw/setup.sh lab`.
-
 ### What you still do by hand
 
 - Type your disk passphrase at boot, and other passwords, backup passphrase and PIN when asked.
 - Clear the Secure Boot keys, and later turn Secure Boot on, in firmware.
 - Plug in the backup drive and write down the recovery key.
 - Set up Wi-Fi in `nmtui` once, if you have no Ethernet.
-- Review AUR build files, if you allowed AUR builds.
 
 If a stage fails, you can retry it, skip it (optional stages only) or log in and have it retried at the next boot.
 
@@ -88,8 +85,7 @@ sudo bash ~/ArchBtw/setup.sh disable         # stop continuing at boot
 
 ### Things to know
 
-- The firewall blocks unsolicited incoming connections and forwarding, except for VMs on libvirt's `virbr0` network. To allow SSH, KDE Connect or containers, edit `/etc/nftables.conf`. Rerunning the harden step overwrites it.
-- VMs on the default network can reach your LAN, so use an isolated network for malware or vulnerable targets.
+- The firewall blocks unsolicited incoming connections and forwarding. To allow SSH, KDE Connect or containers, edit `/etc/nftables.conf`. Rerunning the harden step overwrites it.
 
 ## Backups
 
