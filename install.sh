@@ -175,6 +175,12 @@ echo "rd.luks.name=$LUKS_UUID=cryptroot root=/dev/mapper/cryptroot rootfstype=bt
 
 sed -i 's/^HOOKS=.*/HOOKS=(base systemd keyboard autodetect microcode modconf kms sd-vconsole block sd-encrypt filesystems fsck)/' \
     /mnt/etc/mkinitcpio.conf
+# systemd 263: make early boot wait for udev before TPM setup. Must go in the main
+# file, because the presets set ALL_config and mkinitcpio then skips mkinitcpio.conf.d
+cat >> /mnt/etc/mkinitcpio.conf <<'TPMFIX'
+BINARIES+=(/usr/lib/systemd/system-generators/systemd-tpm2-generator)
+FILES+=(/usr/lib/systemd/system/tpm2.target)
+TPMFIX
 
 for k in "${KERNELS[@]}"; do
     cat > "/mnt/etc/mkinitcpio.d/$k.preset" <<PRESET
