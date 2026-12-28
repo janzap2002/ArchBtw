@@ -37,7 +37,9 @@ if [[ -e /etc/systemd/zram-generator.conf ]]; then
     [[ $(cat /sys/module/zswap/parameters/enabled) == N ]] || die "zswap is still enabled"
 fi
 if systemctl is-enabled --quiet nftables; then
-    systemctl is-active --quiet nftables || die "Firewall is enabled but not active"
+    # nftables.service exits after loading, so check the rules, not the unit
+    grep -q 'policy drop' <<<"$(nft list chain inet filter input)" \
+        || die "Firewall is enabled but its rules are not loaded"
 fi
 for t in btrfs-scrub@-.timer paccache.timer; do
     systemctl is-active --quiet "$t" || warn "$t is inactive (run: setup.sh resume snapper)"
