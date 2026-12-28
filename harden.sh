@@ -16,7 +16,7 @@ snapper -c root create --description "Before hardening"
 pac -Syu --needed nftables apparmor arch-audit
 kernel_check
 
-### Firewall: drop unsolicited inbound and forwarding, except for libvirt VMs ###
+### Firewall: drop unsolicited inbound and forwarding ###
 [[ ! -e /etc/nftables.conf || -e /etc/nftables.conf.orig ]] \
     || cp -a /etc/nftables.conf /etc/nftables.conf.orig
 cat > /etc/nftables.conf <<'NFT'
@@ -30,22 +30,15 @@ table inet filter {
         meta l4proto { icmp, ipv6-icmp } accept
         udp sport 67 udp dport 68 accept comment "DHCPv4 replies"
         ip6 saddr fe80::/10 udp dport 546 accept comment "DHCPv6 replies"
-        # DHCP and DNS for VMs on libvirt's default network
-        iifname "virbr0" udp dport { 53, 67 } accept
-        iifname "virbr0" tcp dport 53 accept
     }
     chain forward {
         type filter hook forward priority filter; policy drop;
-        iifname "virbr0" accept
-        oifname "virbr0" ct state established,related accept
     }
 }
 include "/etc/nftables.d/*.nft"
 NFT
-rm -f /etc/nftables.d/50-libvirt.nft   # these rules are now in the main file
 nft -c -f /etc/nftables.conf
 systemctl enable nftables
-# reload, not restart: stopping nftables flushes libvirt's own rules
 systemctl reload-or-restart nftables
 
 ### Kernel and network settings ###
