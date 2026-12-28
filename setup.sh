@@ -6,7 +6,6 @@
 #   sudo bash setup.sh               continue now
 #   sudo bash setup.sh verify        health check
 #   sudo bash setup.sh backup DIR    new encrypted backup
-#   sudo bash setup.sh lab           security lab, run from your desktop
 #   sudo bash setup.sh tpm           enroll TPM2 again
 #   sudo bash setup.sh resume STEP   run again from STEP
 #   sudo bash setup.sh disable       stop continuing at boot
@@ -114,13 +113,12 @@ case ${1:-run} in
     enable)  enable_service; [[ -e $STATE ]] || save snapper; exit 0 ;;
     verify)  exec bash "$SRC/verify.sh" ;;
     backup)  ARCHBTW_AUTO=0 exec bash "$SRC/backup.sh" "${2:?Usage: setup.sh backup DIR}" ;;
-    lab)     exec bash "$SRC/cyberlab.sh" ;;
     tpm)     exec bash "$SRC/tpm.sh" ;;
     disable) systemctl disable archbtw-setup.service; info "Disabled."; exit 0 ;;
     resume)  [[ " ${STEPS[*]} " == *" ${2:-} "* ]] || die "Steps: ${STEPS[*]}"
              save "$2"; enable_service ;;
     run)     ;;
-    *)       die "Usage: setup.sh [verify | backup DIR | lab | tpm | resume STEP | disable]" ;;
+    *)       die "Usage: setup.sh [verify | backup DIR | tpm | resume STEP | disable]" ;;
 esac
 
 exec 9>/run/archbtw-setup.lock
@@ -167,13 +165,9 @@ while true; do
             next ;;
         check)
             run verify.sh; next ;;
-        done|lab)       # "lab" was a boot step in older versions
+        done)
             systemctl disable archbtw-setup.service
             info "Setup complete."
-            if [[ $LAB == yes ]]; then
-                echo "Security lab: after logging in to your desktop, run: sudo bash ~/ArchBtw/setup.sh lab"
-                read -rp "Press Enter to reboot. " _
-            fi
             reboot_now ;;
         *) die "Unknown step: $STEP (use: setup.sh resume STEP)" ;;
     esac
