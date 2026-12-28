@@ -28,45 +28,20 @@ check_signed() {
     done
 }
 
-# Security tool groups: "name packages..."
-LAB_LIST=(
-    "recon netdiscover theharvester maltego recon-ng whois dnsenum amass"
-    "vuln gvm nikto exploitdb lynis"
-    "web burpsuite zaproxy sqlmap gobuster feroxbuster ffuf wfuzz"
-    "wireless aircrack-ng kismet wifite bettercap reaver hcxdumptool hcxtools"
-    "password hashcat john hydra cewl crunch ophcrack"
-    "forensics autopsy sleuthkit volatility3 binwalk foremost perl-image-exiftool bulk-extractor plaso"
-    "reversing ghidra gdb radare2 rz-cutter strace ltrace yara upx"
-    "exploit metasploit openbsd-netcat socat impacket responder bloodhound evil-winrm"
-    "osint sherlock maigret spiderfoot"
-)
-
 # Every optional choice, asked once so the later stages run unattended
 yn() { if ask "$1"; then echo yes; else echo no; fi; }
 ask_options() {
-    local g
     HARDEN=$(yn "Harden the system (firewall, AppArmor)?")
     LOCK_ROOT=no
     [[ $HARDEN == no ]] || LOCK_ROOT=$(yn "Lock the root account? (repairs then need the Arch ISO)")
     echo "Desktop: 0) none  1) KDE Plasma  2) GNOME  3) Xfce  4) Hyprland  5) Sway"
     read -rp "Choice [0]: " DESKTOP; DESKTOP=${DESKTOP:-0}
     [[ $DESKTOP =~ ^[0-5]$ ]] || die "Choose 0-5"
-    LAB=$(yn "Install the security lab (KVM + tools)?")
-    LAB_GROUPS='' LIBVIRT=no WIRESHARK=no AUR=no
-    if [[ $LAB == yes ]]; then
-        for g in "${LAB_LIST[@]}"; do
-            if ask "  ${g%% *} tools? (${g#* })"; then LAB_GROUPS+="${g%% *} "; fi
-        done
-        LIBVIRT=$(yn "Add your user to the libvirt group? (effectively root access)")
-        WIRESHARK=$(yn "Allow your user to capture packets in Wireshark?")
-        AUR=$(yn "Build tools missing from the repos from the AUR? (unvetted; you review them)")
-    fi
     TPM=$(yn "Set up TPM2 + PIN unlock?")
 }
 save_options() {
     printf '%s="%s"\n' HARDEN "$HARDEN" LOCK_ROOT "$LOCK_ROOT" DESKTOP "$DESKTOP" \
-        LAB "$LAB" LAB_GROUPS "$LAB_GROUPS" LIBVIRT "$LIBVIRT" WIRESHARK "$WIRESHARK" \
-        AUR "$AUR" TPM "$TPM" CONFIGURED yes
+        TPM "$TPM" CONFIGURED yes
 }
 # UKI paths for every kernel in $KERNELS
 ukis() {
